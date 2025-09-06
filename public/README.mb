@@ -1,0 +1,119 @@
+# 💻 ALQUIPC - Sistema de Facturación
+
+Sistema web para la facturación de servicios de alquiler de equipos de cómputo portátiles de la empresa ALQUIPC.
+
+## 📋 Descripción del Aplicativo
+
+ALQUIPC es un sistema de facturación que permite:
+
+- Registrar datos de clientes con ID único
+- Configurar alquileres de equipos de cómputo portátiles
+- Calcular automáticamente precios con descuentos e incrementos
+- Generar facturas digitales para envío por email
+
+### Reglas de Negocio
+
+- **Precio base**: $35,000 por equipo por día
+- **Mínimo de equipos**: 2 equipos obligatorio
+- **Modalidades de servicio**:
+  - Dentro de la ciudad (precio normal)
+  - Fuera de la ciudad (+5% incremento por domicilio)
+  - Dentro del establecimiento (-5% descuento)
+- **Días adicionales**: 2% de descuento por cada día adicional
+- **Compromiso ambiental**: Solo facturas digitales (sin impresión)
+
+## 🚀 Instalación y Uso
+
+### Requisitos
+
+- Navegador web moderno (Chrome, Firefox, Safari, Edge)
+- Conexión a internet (para cargar Bootstrap y librerías)
+
+### Instalación
+
+1. Descarga o clona los archivos del proyecto
+2. Asegúrate de tener estos archivos en la misma carpeta:
+   ```
+   📁 alquipc/
+   ├── index.html
+   ├── index.js
+   └── style.css
+   ```
+
+### Uso
+
+1. **Abrir la aplicación**:
+   - Abre el archivo `index.html` en tu navegador web
+
+2. **Registrar cliente**:
+   - Ingresa nombre, teléfono y email del cliente
+   - Haz clic en "Enviar"
+   - El sistema asigna automáticamente un ID único
+
+3. **Configurar alquiler**:
+   - Selecciona el tipo de servicio
+   - Ingresa número de equipos (mínimo 2)
+   - Ingresa días iniciales de alquiler
+   - Opcionalmente, agrega días adicionales
+   - Haz clic en "Enviar"
+
+4. **Revisar factura**:
+   - El sistema calcula automáticamente el total
+   - Aplica descuentos/incrementos según el tipo de servicio
+   - Muestra la factura final lista para enviar por email
+
+## 🛠️ Estructura del Proyecto
+
+```
+📁 Proyecto ALQUIPC
+├── 📄 index.html          # Interfaz principal
+├── 📄 index.js            # Lógica de negocio
+├── 📄 style.css           # Estilos personalizados
+└── 📄 README.md           # Este archivo
+```
+
+### Dependencias Externas
+
+El proyecto utiliza las siguientes librerías CDN:
+
+- **Bootstrap 5.3.0**: Framework CSS para diseño responsive
+- **UUID 1.4.7**: Generación de IDs únicos para clientes
+- **Nanoid 5.1.5**: Librería adicional de identificadores
+
+## 💡 Funcionalidades Principales
+
+### ✅ Gestión de Clientes
+- Registro de datos básicos
+- Generación automática de ID único
+- Validación de campos requeridos
+
+### ✅ Cálculo de Precios
+- Precio base por equipo/día
+- Incrementos por servicio a domicilio
+- Descuentos por servicio en establecimiento
+- Descuentos por días adicionales
+
+### ✅ Facturación Digital
+- Factura completa con todos los detalles
+- Resumen de costos y ajustes
+- Preparada para envío por email
+
+## 🎯 Flujo de Trabajo
+
+1. **Cliente solicita servicio** → Operadora registra datos
+2. **Sistema asigna ID** → Cliente recibe identificador único
+3. **Configuración de alquiler** → Tipo, equipos, días
+4. **Cálculo automático** → Precios con descuentos/incrementos
+5. **Factura digital** → Envío por email (sin impresión)
+
+## 🔧 Personalización
+
+Para modificar precios o reglas de negocio, edita las constantes en `index.js`:
+
+```javascript
+const precioPorDia = 35000;        // Precio base
+const incrementoFuera = 0.05;      // 5% incremento
+const descuentoEstablecimiento = 0.05; // 5% descuento
+const descuentoDiaAdicional = 0.02;    // 2% descuento
+```
+
